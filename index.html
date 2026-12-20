@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kamus Besar Logika &amp; Perintah Pemrograman</title>
+  <meta name="theme-color" content="#0f4c5c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kamus Kode">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <style>
     :root {
       --bg: #f4f7f9;
@@ -863,6 +871,102 @@
       word-break: break-word;
     }
 
+    
+    /* === ANDROID APP (MOBILE-FIRST) UPGRADE === */
+    body { padding-bottom: 78px; }
+    .brand-icon {
+      background: linear-gradient(135deg, #0f4c5c 0%, #1c7c92 100%);
+      box-shadow: 0 3px 10px rgba(15, 76, 92, 0.25);
+    }
+    .install-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #0f4c5c 0%, #166a7d 100%);
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 76, 92, 0.25);
+    }
+    .install-btn.visible { display: inline-flex; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 6px 4px max(6px, env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+    }
+    .bnav-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 5px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .bnav-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .bnav-btn.active {
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .bnav-btn.active svg {
+      transform: scale(1.08);
+    }
+    /* Hide desktop header nav on small phone screens, keep theme + install */
+    @media (max-width: 780px) {
+      .header-nav-tabs { display: none !important; }
+      .header-inner { padding: 10px 14px; }
+      .brand h1 { font-size: 15px; }
+      .brand p { font-size: 11px; }
+      main { padding: 12px; }
+      .top-panel { padding: 12px; border-radius: 14px; }
+      .grid { grid-template-columns: 1fr; gap: 10px; }
+      .card { border-radius: 14px; padding: 14px; }
+      .modal-backdrop { align-items: flex-end; padding: 0; }
+      .modal {
+        border-radius: 20px 20px 0 0;
+        max-height: 88vh;
+        padding: 18px 16px 26px;
+      }
+    }
+    @media (min-width: 781px) {
+      .bottom-nav { display: none; }
+      body { padding-bottom: 24px; }
+    }
+    .card {
+      box-shadow: 0 1px 4px rgba(15, 35, 45, 0.04);
+    }
+    .term {
+      letter-spacing: -0.01em;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -894,12 +998,15 @@
       </div>
     </div>
     <div class="header-actions">
-      <button type="button" class="tab-btn active" id="btnViewDict">Kamus</button>
-      <button type="button" class="tab-btn" id="btnViewDesign">Cara Merancang</button>
-      <button type="button" class="tab-btn" id="btnViewLab">Lab Logika</button>
-      <button type="button" class="tab-btn" id="btnViewSec">Putih &amp; Hitam</button>
-      <button type="button" class="tab-btn" id="btnViewTermux">Termux &amp; GitHub</button>
-      <button type="button" class="tab-btn" id="btnViewQuiz">Kuis Kilat</button>
+      <div class="header-nav-tabs" style="display:flex; gap:6px; align-items:center;">
+        <button type="button" class="tab-btn active" id="btnViewDict">Kamus</button>
+        <button type="button" class="tab-btn" id="btnViewDesign">Cara Merancang</button>
+        <button type="button" class="tab-btn" id="btnViewLab">Lab Logika</button>
+        <button type="button" class="tab-btn" id="btnViewSec">Putih &amp; Hitam</button>
+        <button type="button" class="tab-btn" id="btnViewTermux">Termux &amp; GitHub</button>
+        <button type="button" class="tab-btn" id="btnViewQuiz">Kuis Kilat</button>
+      </div>
+      <button type="button" class="install-btn" id="btnInstallApp">Install</button>
       <button type="button" class="icon-btn" id="btnTheme" title="Ganti mode terang/gelap">Gelap</button>
     </div>
   </div>
@@ -1247,6 +1354,34 @@
     </div>
   </div>
 </div>
+
+
+<nav class="bottom-nav" aria-label="Navigasi aplikasi">
+  <button type="button" class="bnav-btn active" data-bview="dict">
+    <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>Kamus</span>
+  </button>
+  <button type="button" class="bnav-btn" data-bview="design">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <span>Rancang</span>
+  </button>
+  <button type="button" class="bnav-btn" data-bview="lab">
+    <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+    <span>Lab</span>
+  </button>
+  <button type="button" class="bnav-btn" data-bview="sec">
+    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span>Keamanan</span>
+  </button>
+  <button type="button" class="bnav-btn" data-bview="termux">
+    <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+    <span>Termux</span>
+  </button>
+  <button type="button" class="bnav-btn" data-bview="quiz">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>Kuis</span>
+  </button>
+</nav>
 
 <div class="toast" id="toast"></div>
 
@@ -3505,6 +3640,44 @@ document.addEventListener("keydown", (e) => {
     closeModal();
   }
 });
+
+
+// === MOBILE BOTTOM NAV SYNC ===
+const origSwitchView = switchView;
+switchView = function(viewName) {
+  origSwitchView(viewName);
+  document.querySelectorAll(".bottom-nav .bnav-btn").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-bview") === viewName);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.querySelectorAll(".bottom-nav .bnav-btn").forEach(btn => {
+  btn.addEventListener("click", () => switchView(btn.getAttribute("data-bview")));
+});
+
+// === PWA INSTALL & OFFLINE SERVICE WORKER ===
+let deferredPrompt = null;
+const installBtn = document.getElementById("btnInstallApp");
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.classList.add("visible");
+});
+installBtn.addEventListener("click", async () => {
+  if (!deferredPrompt) {
+    showToast("Menu Chrome ⋮ → Install app");
+    return;
+  }
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.classList.remove("visible");
+});
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 
 // Init
 loadState();

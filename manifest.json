@@ -1,0 +1,25 @@
+{
+  "name": "Kamus Besar Pemrograman",
+  "short_name": "Kamus Kode",
+  "description": "Kamus 100 perintah pemrograman, lab logika, arsitektur keamanan, dan panduan Termux GitHub.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f4c5c",
+  "theme_color": "#0f4c5c",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
