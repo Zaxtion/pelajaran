@@ -994,7 +994,7 @@
       <div class="brand-icon">{;}</div>
       <div>
         <h1>Kamus Besar Pemrograman</h1>
-        <p>100 perintah, arsitektur Pro, Putih/Hitam &amp; Termux GitHub</p>
+        <p>Edisi Buku Induk v3 &bull; 120 perintah, Arsitektur Proyek &amp; PWA</p>
       </div>
     </div>
     <div class="header-actions">
@@ -1144,6 +1144,61 @@
       <div class="tree-layout">
         <div class="tree-list" id="treeList"></div>
         <div class="tree-detail" id="treeDetail"></div>
+      </div>
+    </div>
+
+
+    <div class="panel-card">
+      <h2 class="panel-title">Cetak Biru 4 Proyek Nyata (Pilih &amp; Pelajari Alurnya)</h2>
+      <p class="panel-sub">Ini adalah panduan langkah seperti buku arsitektur profesional: dari ide kosong sampai siap dipakai pengguna nyata.</p>
+      <div class="chip-row" id="bpChips" style="margin-bottom:12px;"></div>
+      <div id="bpContent" style="display:grid; gap:10px;"></div>
+    </div>
+
+    <div class="panel-card">
+      <h2 class="panel-title">Buku Saku Debugging: 6 Jenis Error &amp; Cara Memperbaikinya</h2>
+      <p class="panel-sub">Error bukan tanda gagal — pesan error adalah petunjuk langsung dari komputer tentang baris mana yang harus dicek.</p>
+      <div style="overflow-x:auto;">
+        <table class="decision-table">
+          <thead>
+            <tr>
+              <th>Jenis Error</th>
+              <th>Arti Sederhana</th>
+              <th>Penyebab Umum &amp; Solusi Cepat</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>SyntaxError</code></td><td>Salah tata bahasa kode</td><td>Kurang kurung tutup <code>)</code> / <code>}</code>, kurang tanda kutip, atau kurang <code>;</code>. Cek nomor baris yang disebut!</td></tr>
+            <tr><td><code>ReferenceError</code> / <code>NameError</code></td><td>Nama tidak dikenal</td><td>Typo huruf besar/kecil nama variabel, atau memanggil variabel lokal di luar fungsinya.</td></tr>
+            <tr><td><code>TypeError</code></td><td>Salah tipe data</td><td>Memanggil fungsi pada <code>null</code>/<code>undefined</code>, atau mengganti nilai <code>const</code>. Cek isinya pakai <code>console.log</code>!</td></tr>
+            <tr><td><code>IndexError</code> / <code>undefined</code></td><td>Urutan tidak ada</td><td>Mengakses index array di luar batas (misal array isi 3, tapi mengambil index <code>[3]</code>). Ingat mulai dari <code>0</code>.</td></tr>
+            <tr><td><code>Network / 401 / 429</code></td><td>Masalah koneksi API</td><td>401 = API key salah; 404 = URL salah; 429 = kena rate limit (tambahkan delay/retry); timeout = jaringan putus.</td></tr>
+            <tr><td><code>Logic Bug</code></td><td>Kode jalan tapi hasil salah</td><td>Tidak ada pesan error, tapi angkanya keliru (misal lupa <code>return</code>, salah <code>&gt;</code> jadi <code>&lt;</code>). Lacak per baris!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h2 class="panel-title">Panduan Memilih Bahasa Pemrograman</h2>
+      <p class="panel-sub">Semua bahasa memakai logika dasar yang sama — pilih berdasarkan proyek yang ingin kamu bangun:</p>
+      <div style="overflow-x:auto;">
+        <table class="decision-table">
+          <thead>
+            <tr>
+              <th>Bahasa</th>
+              <th>Kelebihan Utama</th>
+              <th>Paling Cocok Untuk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>JavaScript / Node.js</strong></td><td>Satu bahasa untuk web &amp; backend, super kuat di async/API</td><td>Bot WhatsApp/Telegram, aplikasi web, PWA Android, API real-time</td></tr>
+            <tr><td><strong>Python</strong></td><td>Paling mudah dibaca, library data &amp; AI terlengkap</td><td>Otomatisasi, analisis data, machine learning, scripting cepat</td></tr>
+            <tr><td><strong>PHP</strong></td><td>Murah &amp; mudah di-host di mana saja</td><td>Website toko online, dashboard admin, backend klasik (Laravel)</td></tr>
+            <tr><td><strong>Go (Golang)</strong></td><td>Sangat cepat, hemat RAM, 1 file binary jadi</td><td>Server trafik tinggi, CLI tool, microservice</td></tr>
+            <tr><td><strong>C++</strong></td><td>Performa paling dekat ke mesin/hardware</td><td>Game engine, aplikasi berat, mikrokontroler/IoT</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -2918,7 +2973,310 @@ const ENTRIES = [
     },
     output: "(tugas A dan B selesai bersamaan)",
     mistake: "Race condition: dua proses mengubah satu variabel yang sama di waktu bersamaan tanpa pengaman (mutex/lock)."
+  },
+
+  // === EDISI BUKU INDUK v3 (+22 ENTRI) ===
+  {
+    id: "str_starts", term: "startsWith() / endsWith()", cat: "String", level: "Dasar",
+    meaning: "Cek apakah teks diawali atau diakhiri kata tertentu",
+    analogy: "Seperti mengecek apakah pesan WhatsApp diawali tanda perintah '!' atau nama file berakhiran '.jpg'.",
+    explain: "Sangat populer di bot chat (misal if (pesan.startsWith('!menu'))) dan validasi ekstensi file.",
+    code: {
+      py: `pesan = "!gaji budi"\nprint(pesan.startswith("!gaji"))\nprint("foto.jpg".endswith(".jpg"))`,
+      js: `const pesan = "!gaji budi";\nconsole.log(pesan.startsWith("!gaji"));\nconsole.log("foto.jpg".endsWith(".jpg"));`,
+      php: `var_dump(str_starts_with("!gaji budi", "!gaji"));`,
+      cpp: `// C++20: pesan.starts_with("!gaji")`,
+      go: `strings.HasPrefix("!gaji budi", "!gaji")`
+    },
+    output: "true\ntrue",
+    mistake: "Peka huruf besar/kecil: '!GAJI'.startsWith('!gaji') menghasilkan false. Ubah ke .toLowerCase() dulu."
+  },
+  {
+    id: "str_pad", term: "padStart() / padEnd()", cat: "String", level: "Menengah",
+    meaning: "Menambah karakter pengisi di kiri/kanan teks agar panjangnya rata",
+    analogy: "Seperti menulis nomor antrean '001', '002', '010' agar semua punya 3 digit rapi.",
+    explain: "Berguna untuk format jam (09:05), kode faktur (INV-0007), atau meratakan tabel teks di terminal.",
+    code: {
+      py: `print("7".zfill(3))          # "007"\nprint("5".rjust(4, "0"))   # "0005"`,
+      js: `console.log("7".padStart(3, "0"));\nconsole.log("Hi".padEnd(5, "."));`,
+      php: `echo str_pad("7", 3, "0", STR_PAD_LEFT);`,
+      cpp: `// setw(3) << setfill('0') << 7`,
+      go: `fmt.Sprintf("%03d", 7)`
+    },
+    output: "007\nHi...",
+    mistake: "Memanggil padStart() langsung pada tipe angka (7.padStart()) — ubah dulu ke String dengan String(7)."
+  },
+  {
+    id: "str_escape", term: "\\n, \\t, \\\" (Escape)", cat: "String", level: "Dasar",
+    meaning: "Karakter khusus di dalam teks (baris baru, tab, tanda kutip)",
+    analogy: "Seperti tombol Enter dan Tab di keyboard yang ditulis dalam bentuk kode teks.",
+    explain: "\\n = pindah baris baru (Enter), \\t = jarak menjorok (Tab), \\\" = menulis tanda kutip tanpa menutup string, \\\\ = menulis satu garis miring terbalik.",
+    code: {
+      py: `print("Baris 1\\nBaris 2\\t(tab)")`,
+      js: `console.log("Baris 1\\nBaris 2\\t(tab)");`,
+      php: `echo "Baris 1\\nBaris 2\\t(tab)";`,
+      cpp: `cout << "Baris 1\\nBaris 2\\t(tab)";`,
+      go: `fmt.Println("Baris 1\\nBaris 2\\t(tab)")`
+    },
+    output: "Baris 1\nBaris 2\t(tab)",
+    mistake: "Di PHP, \\n hanya bekerja di dalam kutip ganda \"...\", bukan kutip tunggal '...'."
+  },
+  {
+    id: "arr_slice_splice", term: "slice() vs splice()", cat: "Array / List", level: "Menengah",
+    meaning: "slice = salin sebagian (aman) | splice = potong/ubah asli",
+    analogy: "slice seperti memfotokopi halaman 2–4 dari buku. splice seperti merobek dan menyisipkan halaman asli.",
+    explain: "Gunakan slice() saat hanya ingin mengambil sebagian isi tanpa merusak array sumber. Gunakan splice(index, jumlahHapus, itemBaru) saat memang ingin menghapus/menyisipkan di tengah array.",
+    code: {
+      py: `a = [10, 20, 30, 40]\nprint(a[1:3]) # [20, 30], a tetap utuh`,
+      js: `const a = [10, 20, 30, 40];\nconsole.log(a.slice(1, 3)); // [20, 30]\na.splice(1, 1, 99);         // ganti index 1 jadi 99\nconsole.log(a);`,
+      php: `$bagian = array_slice($a, 1, 2);`,
+      cpp: `// vector erase / insert`,
+      go: `bagian := a[1:3]`
+    },
+    output: "[20, 30]\n[10, 99, 30, 40]",
+    mistake: "Tertukar antara slice dan splice sehingga data array asli tanpa sengaja terpotong dan hilang."
+  },
+  {
+    id: "arr_concat", term: "concat() / flat()", cat: "Array / List", level: "Menengah",
+    meaning: "Menggabungkan beberapa array & meratakan array bersarang",
+    analogy: "concat menempelkan dua gerbong kereta; flat membongkar kotak kecil di dalam kotak besar jadi satu baris.",
+    explain: "array.flat() sangat membantu saat hasil pengolahan menghasilkan [[1,2],[3,4]] dan kamu ingin meratakannya menjadi [1,2,3,4].",
+    code: {
+      py: `a = [1, 2] + [3, 4]\nnested = [[1, 2], [3, 4]]\nflat = [x for sub in nested for x in sub]\nprint(a, flat)`,
+      js: `const gabung = [1, 2].concat([3, 4]);\nconst rata = [[1, 2], [3, [4]]].flat(2);\nconsole.log(gabung, rata);`,
+      php: `$gabung = array_merge([1, 2], [3, 4]);`,
+      cpp: `// Gunakan insert() pada vector`,
+      go: `gabung := append([]int{1, 2}, []int{3, 4}...)`
+    },
+    output: "[1, 2, 3, 4] [1, 2, 3, 4]",
+    mistake: "Di JS, .flat() tanpa angka hanya meratakan 1 tingkat kedalaman. Pakai .flat(Infinity) untuk banyak tingkat."
+  },
+  {
+    id: "obj_entries", term: "Object.entries() / .assign()", cat: "Object / Dict", level: "Menengah",
+    meaning: "Mengubah pasangan kunci:nilai menjadi daftar untuk di-loop & menggabung objek",
+    analogy: "Object.entries mengubah kartu KTP menjadi tabel 2 kolom: [label, isi] agar mudah dibaca satu per satu.",
+    explain: "Memungkinkan penggunaan loop for...of yang bersih untuk membaca sekaligus kunci dan nilainya.",
+    code: {
+      py: `user = {"nama": "Ali", "poin": 90}\nfor k, v in user.items():\n    print(k, "=", v)`,
+      js: `const user = { nama: "Ali", poin: 90 };\nfor (const [k, v] of Object.entries(user)) {\n  console.log(k, "=", v);\n}`,
+      php: `foreach ($user as $k => $v) echo "$k = $v\\n";`,
+      cpp: `// for (auto& [k, v] : user)`,
+      go: `for k, v := range user { fmt.Println(k, "=", v) }`
+    },
+    output: "nama = Ali\npoin = 90",
+    mistake: "Mencoba langsung menulis 'for (const x of user)' pada object biasa di JS — itu TypeError! Pakai Object.entries(user)."
+  },
+  {
+    id: "json_pretty", term: "JSON Pretty Print", cat: "Async & API", level: "Dasar",
+    meaning: "Mencetak data JSON dengan indentasi rapi agar mudah dibaca manusia",
+    analogy: "Seperti merapikan paragraf padat tanpa spasi menjadi poin-poin berbaris rapi.",
+    explain: "Saat debugging objek besar dari API atau menyimpan file JSON, parameter indentasi membuat struktur data langsung terlihat jelas.",
+    code: {
+      py: `import json\nprint(json.dumps({"a": 1, "b": 2}, indent=2))`,
+      js: `console.log(JSON.stringify({ a: 1, b: 2 }, null, 2));`,
+      php: `echo json_encode(["a" => 1, "b" => 2], JSON_PRETTY_PRINT);`,
+      cpp: `// nlohmann::json j; cout << j.dump(2);`,
+      go: `// b, _ := json.MarshalIndent(obj, "", "  ")`
+    },
+    output: '{\n  "a": 1,\n  "b": 2\n}',
+    mistake: "Mengirim JSON yang sudah di-pretty-print untuk produksi lalu membingungkan ukuran file — untuk transfer API pakai JSON ringkas biasa."
+  },
+  {
+    id: "date_now", term: "Date / Timestamp", cat: "File & Waktu", level: "Menengah",
+    meaning: "Membaca waktu sekarang & menghitung selisih durasi",
+    analogy: "Timestamp adalah detik berjalan sejak 1 Januari 1970 — seperti argo stopwatch dunia.",
+    explain: "Gunakan timestamp (angka) untuk menghitung selisih waktu atau cooldown, dan gunakan format ISO (YYYY-MM-DD) saat menyimpan ke database.",
+    code: {
+      py: `from datetime import datetime\nprint(datetime.now().strftime("%Y-%m-%d %H:%M"))`,
+      js: `const now = new Date();\nconsole.log(now.toISOString());\nconsole.log("ms:", Date.now());`,
+      php: `echo date("Y-m-d H:i:s");`,
+      cpp: `// std::chrono::system_clock::now()`,
+      go: `fmt.Println(time.Now().Format("2006-01-02 15:04"))`
+    },
+    output: "2026-12-20T08:00:00.000Z",
+    mistake: "Di JavaScript, bulan pada getMonth() dimulai dari 0 (Januari = 0, Desember = 11)! Selalu tambah +1."
+  },
+  {
+    id: "promise_all", term: "Promise.all() / allSettled()", cat: "Async & API", level: "Pro",
+    meaning: "Menjalankan banyak permintaan API secara paralel sekaligus",
+    analogy: "Daripada menunggu 3 kurir satu per satu, panggil ketiganya berangkat bareng agar 3× lebih cepat.",
+    explain: "Promise.all gagal semua jika 1 saja gagal. Promise.allSettled menunggu semua selesai dan melaporkan mana yang sukses serta mana yang gagal.",
+    code: {
+      py: `# asyncio.gather(tugas1(), tugas2())`,
+      js: `// const [user, saldo] = await Promise.all([\n//   fetchUser(),\n//   fetchSaldo()\n// ]);\nconsole.log("Paralel selesai!");`,
+      php: `// Guzzle Pool / Utils::settle`,
+      cpp: `// std::async`,
+      go: `// sync.WaitGroup + goroutine`
+    },
+    output: "Paralel selesai!",
+    mistake: "Menulis 'await fetchA(); await fetchB();' padahal B tidak butuh hasil A — itu membuat waktu tunggu jadi 2× lebih lambat."
+  },
+  {
+    id: "abort_timeout", term: "AbortController (Timeout)", cat: "Async & API", level: "Pro",
+    meaning: "Membatalkan request API secara otomatis jika server terlalu lama menjawab",
+    analogy: "Seperti menutup telepon otomatis setelah 5 kali dering tidak diangkat.",
+    explain: "Mencegah bot atau aplikasi web menggantung tanpa kepastian ketika server API tujuan sedang gangguan.",
+    code: {
+      py: `# requests.get(url, timeout=5)`,
+      js: `// const ctrl = new AbortController();\n// setTimeout(() => ctrl.abort(), 5000);\n// fetch(url, { signal: ctrl.signal });\nconsole.log("Timeout 5 detik dipasang");`,
+      php: `// curl_setopt($ch, CURLOPT_TIMEOUT, 5);`,
+      cpp: `// CURLOPT_TIMEOUT`,
+      go: `// context.WithTimeout(ctx, 5*time.Second)`
+    },
+    output: "Timeout 5 detik dipasang",
+    mistake: "Memanggil fetch() di bot produksi tanpa batas timeout — 1 request macet bisa menghentikan antrean."
+  },
+  {
+    id: "dom_query", term: "querySelector() (DOM)", cat: "Web & DOM", level: "Dasar",
+    meaning: "Menangkap elemen HTML di halaman web agar bisa diubah lewat JavaScript",
+    analogy: "Seperti menunjuk satu tombol atau kotak teks spesifik di layar untuk diatur warnanya atau dibaca isinya.",
+    explain: "Gunakan '#id' untuk menangkap id, '.kelas' untuk class, atau nama tag ('button'). querySelectorAll mengambil semuanya sebagai daftar.",
+    code: {
+      py: `# (Hanya di browser JS / padanan scraper: BeautifulSoup select_one)`,
+      js: `const judul = document.querySelector("#judul");\nconst semuaBtn = document.querySelectorAll(".btn");`,
+      php: `// PHP berjalan di server, bukan DOM browser`,
+      cpp: `// Tidak berlaku di C++ CLI`,
+      go: `// Tidak berlaku di Go backend`
+    },
+    output: "(elemen HTML tertangkap ke variabel JS)",
+    mistake: "Menjalankan querySelector() di file <script> bagian <head> sebelum HTML selesai dimuat — hasilnya null!"
+  },
+  {
+    id: "dom_event", term: "addEventListener()", cat: "Web & DOM", level: "Dasar",
+    meaning: "Memasang pendengar aksi user (klik, ketik, submit form)",
+    analogy: "Seperti bel rumah: sistem diam menunggu sampai ada yang menekan tombol, lalu menjalankan fungsi.",
+    explain: "Event yang paling sering dipakai: 'click' (klik tombol), 'input' (setiap huruf diketik), 'change' (dropdown/checkbox berubah), 'submit' (kirim form).",
+    code: {
+      py: `# (Event di GUI/Browser JS)`,
+      js: `const btn = document.querySelector("#simpan");\nbtn.addEventListener("click", () => {\n  console.log("Tombol diklik!");\n});`,
+      php: `// Gunakan JS di browser untuk menangani klik`,
+      cpp: `// Callback event di GUI framework`,
+      go: `// Callback event di frontend/Wasm`
+    },
+    output: "Tombol diklik!",
+    mistake: "Menulis addEventListener('click', simpan()) — tanda () langsung mengeksekusinya saat halaman baru dibuka! Tulis simpan tanpa ()."
+  },
+  {
+    id: "dom_text", term: "textContent vs innerHTML", cat: "Web & DOM", level: "Menengah",
+    meaning: "Mengubah teks biasa (aman) vs menyisipkan kode HTML",
+    analogy: "textContent mencetak tulisan apa adanya di kaca; innerHTML merakit ulang blok bangunan HTML.",
+    explain: "Untuk menampilkan input dari pengguna, SELALU gunakan textContent agar tag <script> berbahaya tidak ikut dieksekusi (mencegah XSS).",
+    code: {
+      py: `# Padanan keamanan web: html.escape(teks)`,
+      js: `el.textContent = "Halo <bdi>Aman</bdi>"; // tampil sebagai teks\nel.innerHTML = "<b>Tebal</b>";          // dirender HTML`,
+      php: `echo htmlspecialchars($input, ENT_QUOTES);`,
+      cpp: `// Escape HTML saat merender web`,
+      go: `// html.EscapeString(input)`
+    },
+    output: "Halo <bdi>Aman</bdi>",
+    mistake: "Memasukkan input user langsung ke innerHTML — celah utama serangan XSS!"
+  },
+  {
+    id: "dom_storage", term: "localStorage", cat: "Web & DOM", level: "Menengah",
+    meaning: "Menyimpan data permanen di memori browser HP/laptop",
+    analogy: "Seperti laci kecil pribadi di dalam browser yang tetap ada meski aplikasi ditutup dan dibuka lagi.",
+    explain: "Hanya menyimpan String. Jadi gunakan JSON.stringify() saat menyimpan object/array, dan JSON.parse() saat membacanya kembali.",
+    code: {
+      py: `# Di desktop/server pakai file JSON atau SQLite`,
+      js: `localStorage.setItem("tema", "dark");\nconst tema = localStorage.getItem("tema");\n// Untuk object:\n// localStorage.setItem("data", JSON.stringify(obj));`,
+      php: `// Di server pakai $_SESSION / Database / Cookie`,
+      cpp: `// File konfigurasi lokal`,
+      go: `// File JSON / SQLite`
+    },
+    output: "dark",
+    mistake: "Menyimpan password atau token sangat rahasia di localStorage tanpa perlindungan XSS."
+  },
+  {
+    id: "dom_classlist", term: "classList.toggle()", cat: "Web & DOM", level: "Dasar",
+    meaning: "Menyalakan/mematikan class CSS pada elemen HTML",
+    analogy: "Seperti tombol saklar lampu: kalau sedang gelap dinyalakan, kalau sedang terang dimatikan.",
+    explain: "Cara paling bersih untuk membuat fitur mode gelap, membuka menu samping, atau menampilkan modal popup.",
+    code: {
+      py: `# (Manipulasi CSS di browser JS)`,
+      js: `menu.classList.add("open");\nmenu.classList.remove("open");\nmenu.classList.toggle("active");`,
+      php: `// Dikerjakan di sisi browser (JS)`,
+      cpp: `// UI state flag`,
+      go: `// UI state flag`
+    },
+    output: "(elemen mendapat atau kehilangan class CSS)",
+    mistake: "Lupa menambahkan tanda titik? Di classList.toggle('active'), JANGAN tulis titik '.active'!"
+  },
+  {
+    id: "type_enum", term: "Enum (Pilihan Tetap)", cat: "OOP / Class", level: "Menengah",
+    meaning: "Daftar status atau pilihan resmi yang tidak boleh salah ketik",
+    analogy: "Seperti status pesanan di toko online yang cuma boleh: PENDING, DIPROSES, SELESAI, atau BATAL.",
+    explain: "Mencegah bug akibat salah ketik string seperti 'slesai' dibanding 'SELESAI'.",
+    code: {
+      py: `from enum import Enum\nclass Status(Enum):\n    PENDING = 1\n    SELESAI = 2`,
+      js: `const Status = Object.freeze({\n  PENDING: "pending",\n  SELESAI: "selesai"\n});`,
+      php: `enum Status: string {\n  case Pending = 'pending';\n  case Selesai = 'selesai';\n}`,
+      cpp: `enum class Status { Pending, Selesai };`,
+      go: `const (\n  StatusPending = "pending"\n  StatusSelesai = "selesai"\n)`
+    },
+    output: "Status.SELESAI",
+    mistake: "Menulis string status berulang kali secara manual di banyak file sehingga rawan typo."
+  },
+  {
+    id: "type_struct", term: "Struct / Interface", cat: "OOP / Class", level: "Pro",
+    meaning: "Kontrak bentuk data agar semua objek memiliki field yang konsisten",
+    analogy: "Seperti formulir baku KTP: setiap orang wajib memiliki kolom Nama, NIK, dan Alamat.",
+    explain: "Sangat penting di proyek besar (TypeScript, Go, C++) supaya kesalahan nama properti tertangkap sejak mengetik kode, bukan saat aplikasi sudah dipakai user.",
+    code: {
+      py: `from dataclasses import dataclass\n@dataclass\nclass Produk:\n    nama: str\n    harga: int`,
+      js: `// TypeScript:\n// interface Produk {\n//   nama: string;\n//   harga: number;\n// }`,
+      php: `// interface Payable { public function total(): int; }`,
+      cpp: `struct Produk { string nama; int harga; };`,
+      go: `type Produk struct {\n  Nama  string\n  Harga int\n}`
+    },
+    output: "Produk(nama='Kopi', harga=15000)",
+    mistake: "Pada proyek besar JS murni, tidak mencatat bentuk objek sehingga satu file memakai 'harga' dan file lain memakai 'price'."
+  },
+  {
+    id: "pattern_guard", term: "Guard Clause (Early Return)", cat: "Fungsi", level: "Menengah",
+    meaning: "Tolak syarat yang tidak valid di awal fungsi agar kode tidak bersarang dalam",
+    analogy: "Satpam langsung menolak tamu tanpa KTP di gerbang depan, tidak perlu mengantarnya masuk sampai ruang rapat dulu.",
+    explain: "Menghilangkan tumpukan if di dalam if di dalam if yang sulit dibaca.",
+    code: {
+      py: `def proses(user):\n    if not user: return "Kosong"\n    if not user.get("aktif"): return "Nonaktif"\n    return "Diproses"`,
+      js: `function proses(user) {\n  if (!user) return "Kosong";\n  if (!user.aktif) return "Nonaktif";\n  return "Diproses";\n}`,
+      php: `if (!$user) return "Kosong";`,
+      cpp: `if (!ok) return;`,
+      go: `if err != nil { return err }`
+    },
+    output: "Diproses",
+    mistake: "Membungkus seluruh isi fungsi 100 baris di dalam satu blok if besar yang membuat indentasi terlalu ke kanan."
+  },
+  {
+    id: "pattern_soc", term: "Separation of Concerns", cat: "OOP / Class", level: "Pro",
+    meaning: "Memisahkan urusan Tampilan, Logika Bisnis, dan Akses Data",
+    analogy: "Di restoran: kasir menerima pesanan, koki memasak, kurir mengantar. Tidak semuanya dikerjakan 1 orang di 1 meja.",
+    explain: "Kalau satu file mencampur kode HTML, perhitungan rumit, dan query database, memperbaikinya nanti akan sangat sulit. Pisahkan menjadi config/, services/, dan routes/ui/.",
+    code: {
+      py: `# core/logic.py -> hitungan\n# core/db.py    -> database\n# main.py       -> penghubung`,
+      js: `// config/   -> konstanta & .env\n// services/ -> logika inti\n// utils/    -> helper kecil`,
+      php: `// Pola MVC: Model, View, Controller`,
+      cpp: `// Pisahkan header (.h) dan implementasi (.cpp)`,
+      go: `// handler/ -> service/ -> repository/`
+    },
+    output: "(arsitektur rapi & mudah dirawat)",
+    mistake: "Menumpuk ribuan baris kode dalam satu file index.js raksasa sampai bingung mencari letak bug."
+  },
+  {
+    id: "pattern_dry", term: "DRY & KISS Principle", cat: "Dasar", level: "Pro",
+    meaning: "DRY = Jangan ulangi kode | KISS = Buat sesederhana mungkin",
+    analogy: "Daripada menyalin rumus diskon di 10 tempat, buat 1 fungsi hitungDiskon() lalu panggil di 10 tempat.",
+    explain: "Prinsip emas programmer senior: Don't Repeat Yourself (hindari duplikasi) dan Keep It Simple, Stupid (hindari kerumitan yang belum dibutuhkan).",
+    code: {
+      py: `def format_rp(n): return f"Rp{n:,.0f}"`,
+      js: `const formatRp = (n) => "Rp" + n.toLocaleString("id-ID");`,
+      php: `function formatRp($n) { return "Rp" . number_format($n, 0, ',', '.'); }`,
+      cpp: `// Buat 1 fungsi helper untuk dipakai ulang`,
+      go: `// Pisahkan logika berulang ke fungsi kecil`
+    },
+    output: "Rp15.000",
+    mistake: "Copy-paste blok kode yang sama berkali-kali — begitu ada perubahan aturan, kamu harus mengedit di banyak tempat dan rawan terlewat."
   }
+
 
 
 ];
@@ -3294,6 +3652,86 @@ function renderTree() {
     btn.addEventListener("click", () => {
       activeTreeIdx = Number(btn.getAttribute("data-tidx"));
       renderTree();
+
+// === CETAK BIRU 4 PROYEK NYATA (MASTERCLASS) ===
+const PROJECT_BLUEPRINTS = [
+  {
+    name: "Bot WhatsApp / Telegram",
+    stack: "Node.js + dotenv + JSON/SQLite",
+    goal: "Menerima pesan perintah (!menu, !catat, !rekap) dan membalas otomatis secara stabil 24/7.",
+    steps: [
+      "Tentukan daftar perintah resmi (command router) dan siapa saja admin yang boleh menjalankan perintah sensitif.",
+      "Pisahkan file: index.js (koneksi bot), config.js (env & admin), commands/ (1 file per perintah), services/db.js (simpan data).",
+      "Terapkan Guard Clause: abaikan pesan dari bot sendiri, bersihkan teks dengan .trim().toLowerCase(), cek izin admin.",
+      "Bungkus setiap panggilan API/database dengan try/catch + timeout agar satu error tidak mematikan seluruh bot.",
+      "Simpan semua token di .env dan jalankan di Termux memakai tmux + termux-wake-lock."
+    ]
+  },
+  {
+    name: "Aplikasi Web / Android PWA",
+    stack: "HTML + CSS + JS + manifest.json + sw.js",
+    goal: "Aplikasi mobile-first yang bisa diinstall ke layar utama Android dan bekerja 100% offline.",
+    steps: [
+      "Rancang struktur data utama (array of objects) dan tampilan navigasi bawah (bottom nav) agar nyaman di satu tangan.",
+      "Buat fungsi render() terpusat: setiap kali state berubah (cari, filter, simpan), UI otomatis diperbarui dari state.",
+      "Simpan data pribadi user ke localStorage dengan JSON.stringify/parse yang dibungkus try/catch.",
+      "Tambahkan manifest.json, ikon 192px & 512px, serta Service Worker (sw.js) untuk caching offline.",
+      "Deploy gratis lewat GitHub Pages (branch main / root) dan install dari Chrome Android."
+    ]
+  },
+  {
+    name: "REST API Backend",
+    stack: "Node.js (Express) / Python (FastAPI) + SQL",
+    goal: "Menyediakan endpoint data terstruktur (GET, POST, PUT, DELETE) yang aman dan cepat.",
+    steps: [
+      "Rancang tabel database terlebih dahulu (PRIMARY KEY, kolom wajib, relasi antar tabel).",
+      "Definisikan endpoint yang jelas: GET /produk (baca), POST /produk (tambah), PUT /produk/:id (ubah), DELETE /produk/:id (hapus).",
+      "Pasang middleware validasi input, pengecekan token otorisasi (401), dan rate limiting (429).",
+      "Gunakan selalu parameterized query (?) untuk mencegah celah injeksi SQL.",
+      "Kembalikan response JSON konsisten: { ok: true, data: ... } atau { ok: false, error: '...' } dengan kode HTTP yang tepat."
+    ]
+  },
+  {
+    name: "Script Otomatisasi & Monitor",
+    stack: "Node.js / Python + Cron / Interval",
+    goal: "Memantau status layanan/data secara berkala dan mengirim notifikasi bila ada perubahan penting.",
+    steps: [
+      "Tentukan kondisi pemicu secara tegas (misalnya koneksi putus > 10 detik atau nilai melewati batas).",
+      "Gunakan jeda terukur (setInterval / sleep) dan Retry with Exponential Backoff agar tidak spam request.",
+      "Simpan status terakhir (state) di memori/cache supaya tidak mengirim notifikasi ganda untuk kejadian yang sama.",
+      "Catat setiap kejadian ke log terstruktur ([INFO], [WARN], [ERROR]) lengkap dengan timestamp.",
+      "Uji simulasi mati koneksi dan data kosong sebelum dibiarkan berjalan otomatis."
+    ]
+  }
+];
+let activeBpIdx = 0;
+function renderBlueprints() {
+  const chips = document.getElementById("bpChips");
+  const body = document.getElementById("bpContent");
+  if (!chips || !body) return;
+  chips.innerHTML = PROJECT_BLUEPRINTS.map((b, i) =>
+    `<button type="button" class="chip ${i === activeBpIdx ? "active" : ""}" data-bpidx="${i}">${escapeHtml(b.name)}</button>`
+  ).join("");
+  const bp = PROJECT_BLUEPRINTS[activeBpIdx];
+  body.innerHTML = `
+    <div style="background:var(--surface-2); padding:12px 14px; border-radius:8px; font-size:13.5px;">
+      <strong style="color:var(--primary);">${escapeHtml(bp.name)}</strong>
+      <span class="stat-pill" style="margin-left:8px;">${escapeHtml(bp.stack)}</span>
+      <p style="margin:6px 0 0 0; color:var(--muted);">${escapeHtml(bp.goal)}</p>
+    </div>
+    <ol style="margin:0; padding-left:20px; font-size:13.5px; display:grid; gap:6px;">
+      ${bp.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+    </ol>
+  `;
+  chips.querySelectorAll(".chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeBpIdx = Number(btn.getAttribute("data-bpidx"));
+      renderBlueprints();
+    });
+  });
+}
+renderBlueprints();
+
     });
   });
 }
